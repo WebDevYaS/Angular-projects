@@ -1,0 +1,15 @@
+@if (exerciseInput()) {
+  <div class="card">
+    <h3>{{ exerciseInput()!.name }} ({{ exerciseInput()!.category }})</h3>
+    <p>
+      🎯 Séries/Reps : <strong>{{ exerciseInput()!.targetSets }}x{{ exerciseInput()!.targetReps }}</strong>
+    </p>
+    <p>
+      💪 Dernier Poids : <strong>{{ exerciseInput()!.lastWeight }} kg</strong>
+    </p>
+
+    <button (click)="onClickLog()">Log Session</button>
+  </div>
+} @else {
+  <p>Chargement des données de l'exercice...</p>
+}
