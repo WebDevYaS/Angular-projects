@@ -4,6 +4,7 @@ export interface exerciceModel {
   targetReps: number;
   targetSets: number;
   lastWeight: number;
+  lastReps: number;
   category: 'Upper' | 'Lower' | 'Core';
   isCompleted: boolean;
 }

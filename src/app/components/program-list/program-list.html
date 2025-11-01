@@ -1,9 +1,13 @@
 <h2>🏋️ Programme du Jour</h2>
 <div class="program-container">
-  @for (a of exercisesList(); track a.id) {
-    <app-exercise-card [exerciseInput]="a" (logSession)="onExerciseLogged($event)" />
-  }
-  @if (!exercisesList().length) {
-    <p>Aucun exercice à afficher pour le moment.</p>
+  @if (selectedExerciseId()) {
+    <app-log-form [exerciseIdInput]="selectedExerciseId()!" (sessionLogged)="onSessionSubmitted($event)" (cancelForm)="onCancelForm()" />
+  } @else {
+    @for (a of exercisesList(); track a.id) {
+      <app-exercise-card [exerciseInput]="a" (logSession)="onExerciseLogged($event)" />
+    }
+    @if (!exercisesList().length) {
+      <p>Aucun exercice à afficher pour le moment.</p>
+    }
   }
 </div>
