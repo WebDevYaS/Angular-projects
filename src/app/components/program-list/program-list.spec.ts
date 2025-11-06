@@ -9,8 +9,7 @@ describe('ProgramList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProgramList]
-    })
-    .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ProgramList);
     component = fixture.componentInstance;

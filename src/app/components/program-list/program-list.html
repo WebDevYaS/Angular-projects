@@ -1,4 +1,34 @@
 <h2>🏋️ Programme du Jour</h2>
+<!-- Formulaire d'ajout d'un nouvel exercice -->
+<div class="new-exercise-form">
+  <h3>Ajouter un nouvel exercice</h3>
+
+  <label>
+    Nom :
+    <input type="text" [(ngModel)]="newExercice.name" placeholder="Nom de l'exercice" />
+  </label>
+
+  <label>
+    Séries :
+    <input type="number" [(ngModel)]="newExercice.targetSets" min="1" />
+  </label>
+
+  <label>
+    Répétitions :
+    <input type="number" [(ngModel)]="newExercice.targetReps" min="1" />
+  </label>
+
+  <label>
+    Catégorie :
+    <select [(ngModel)]="newExercice.category">
+      <option value="Upper">Haut du corps</option>
+      <option value="Lower">Bas du corps</option>
+      <option value="Core">Core</option>
+    </select>
+  </label>
+
+  <button (click)="onAddExercise()">Ajouter</button>
+</div>
 <div class="program-container">
   @if (selectedExerciseId()) {
     <app-log-form [exerciseIdInput]="selectedExerciseId()!" (sessionLogged)="onSessionSubmitted($event)" (cancelForm)="onCancelForm()" />

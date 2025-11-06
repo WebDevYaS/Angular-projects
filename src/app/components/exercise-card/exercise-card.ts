@@ -14,13 +14,11 @@ export class ExerciseCard {
   readonly logSession = output<string>();
 
   onClickLog() {
-    // Vérifie si l'input est bien défini avant d'émettre
-    if (this.exerciseInput()) {
-      // Émet l'ID au parent pour l'informer du clic
-      // Utilise ! pour indiquer à TypeScript que exerciseInput() n'est pas undefined ici
-      this.logSession.emit(this.exerciseInput()!.id);
+    const exercise = this.exerciseInput();
+    if (exercise?.id) {
+      this.logSession.emit(exercise.id); // sûr, TS satisfait
     } else {
-      console.error('exerciseInput is undefined');
+      console.error('❌ exerciseInput.id est undefined');
     }
   }
 }
